@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Duran Emlak</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="header-flex">
+
+    <div class="logo">
+      <div class="logo-icon">D</div>
+      <div class="logo-text">Duran <span>Emlak</span></div>
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="#">Ana Sayfa</a></li>
+        <li><a href="#">Satılık</a></li>
+        <li><a href="#">Kiralık</a></li>
+        <li><a href="#">Projeler</a></li>
+      </ul>
+    </nav>
+
+    <a href="#" class="cta" id="ilanBtn">İlan Ver</a>
+  </div>
+</header>
+
+<main class="hero">
+  <div class="hero-box">
+    <h1>Hayalinizdeki Evi<br>Duran Emlak ile Keşfedin</h1>
+    <p>Türkiye genelinde satılık ve kiralık gayrimenkuller</p>
+
+    <div class="search-box">
+      <select>
+        <option>Satılık</option>
+        <option>Kiralık</option>
+      </select>
+
+      <select>
+        <option>1+1</option>
+        <option>2+1</option>
+        <option>3+1</option>
+        <option>4+1</option>
+        <option>5+1</option>
+        <option>5+2</option>
+      </select>
+
+      <input placeholder="Şehir / İlçe">
+      <button>Ara</button>
+    </div>
+
+    <div class="featured-slider">
+      <div class="slider-card">
+        <img src="images/ev1.jpg">
+        <p class="room">3+1 Daire - İstanbul</p>
+        <p class="price">5.200.000 ₺</p>
+      </div>
+      <div class="slider-card">
+        <img src="images/ev2.jpg">
+        <p class="room">4+1 Villa - Ankara</p>
+        <p class="price">6.800.000 ₺</p>
+      </div>
+      <div class="slider-card">
+        <img src="images/ev3.jpg">
+        <p class="room">5+2 Kiralık Daire - İzmir</p>
+        <p class="price">200.000 ₺</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-flex">
+    <div class="footer-left">© 2026 Duran Emlak</div>
+
+    <div class="footer-center">
+      <a href="https://wa.me/905555555555" target="_blank">WhatsApp</a>
+      <a href="https://www.instagram.com" target="_blank">Instagram</a>
+      <a href="https://www.facebook.com" target="_blank">Facebook</a>
+    </div>
+
+    <div class="footer-right">İletişim: 0888 555 22 11</div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <span class="close" id="closeModal">×</span>
+
+    <div class="modal-main" id="modalMain">
+      <h2>İlan Ver</h2>
+      <button class="modal-btn" id="goLogin">Giriş Yap</button>
+      <button class="modal-btn outline" id="goRegister">Kayıt Ol</button>
+    </div>
+
+    <div class="modal-form hidden" id="loginForm">
+      <h2>Giriş Yap</h2>
+      <input placeholder="E-posta">
+      <input type="password" placeholder="Şifre">
+      <button class="modal-btn">Giriş</button>
+      <button class="modal-btn outline backBtn">← Geri</button>
+    </div>
+
+    <div class="modal-form hidden" id="registerForm">
+      <h2>Kayıt Ol</h2>
+      <input placeholder="Gmail">
+      <input type="password" placeholder="Şifre">
+      <button class="modal-btn">Kayıt Ol</button>
+      <button class="modal-btn outline backBtn">← Geri</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const modal = document.getElementById("modal");
+const ilanBtn = document.getElementById("ilanBtn");
+const closeModal = document.getElementById("closeModal");
+
+const modalMain = document.getElementById("modalMain");
+const loginForm = document.getElementById("loginForm");
+const registerForm = document.getElementById("registerForm");
+
+ilanBtn.onclick = e => {
+  e.preventDefault();
+  modal.classList.add("active");
+};
+
+closeModal.onclick = () => modal.classList.remove("active");
+
+document.getElementById("goLogin").onclick = () => {
+  modalMain.classList.add("hidden");
+  loginForm.classList.remove("hidden");
+};
+
+document.getElementById("goRegister").onclick = () => {
+  modalMain.classList.add("hidden");
+  registerForm.classList.remove("hidden");
+};
+
+document.querySelectorAll(".backBtn").forEach(btn=>{
+  btn.onclick = () => {
+    loginForm.classList.add("hidden");
+    registerForm.classList.add("hidden");
+    modalMain.classList.remove("hidden");
+  };
+});
+</script>
+
+</body>
+</html>
